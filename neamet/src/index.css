@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #FAF7F2;
+  --ink: #1C1C1C;
+  --rose: #C9A29A;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-cream text-ink font-sans antialiased;
+  min-width: 320px;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Better touch behavior */
+button, a, input, select, textarea {
+  touch-action: manipulation;
+}
+
+.font-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* subtle fade-up animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fadeUp 0.7s ease both;
+}
+.fade-up-delay-1 { animation-delay: 0.1s; }
+.fade-up-delay-2 { animation-delay: 0.2s; }
+.fade-up-delay-3 { animation-delay: 0.3s; }
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in { animation: fadeIn 0.5s ease both; }
+
+/* RTL support */
+[dir="rtl"] {
+  font-family: 'DM Sans', 'Noto Naskh Arabic', 'Tahoma', sans-serif;
+}
+[dir="rtl"] .font-serif {
+  font-family: 'Noto Naskh Arabic', 'Playfair Display', Georgia, serif;
+}
+
+/* nice image zoom */
+.img-zoom {
+  transition: transform 0.6s ease;
+}
+.group:hover .img-zoom {
+  transform: scale(1.04);
+}
+
+/* form inputs */
+.input-field {
+  @apply w-full rounded-none border border-ink/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/40 outline-none transition focus:border-ink/60;
+  min-height: 44px;
+}
+.label-field {
+  @apply mb-1.5 block text-xs font-medium uppercase tracking-[0.14em] text-ink/70;
+}
+
+/* buttons */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 bg-ink px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-ink/85 disabled:opacity-50;
+  min-height: 44px;
+}
+.btn-outline {
+  @apply inline-flex items-center justify-center gap-2 border border-ink px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-ink transition hover:bg-ink hover:text-white;
+  min-height: 44px;
+}
+.btn-rose {
+  @apply inline-flex items-center justify-center gap-2 bg-rose px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-[#b88f86];
+  min-height: 44px;
+}
+
+/* hide scrollbar for category pills */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Safe area support for iPhone notches */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Improve readability on very small screens */
+@media (max-width: 380px) {
+  .btn-primary, .btn-outline, .btn-rose {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-up, .fade-in, .img-zoom {
+    animation: none !important;
+    transition: none !important;
+  }
+}
